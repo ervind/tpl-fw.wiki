@@ -30,4 +30,13 @@ Creates a Section inside a Settings Page or a Post Metabox. $params is an array 
 
 ## TPL_FW()->register_option( array $params )
 
-
+Creates an Option inside a Section. $params is an array with the following attributes:
+* **(string) name:** Slug of your Section (lowercase letters and underscores only)
+* **(string) title:** Human readable name of your option (how it is presented in WP-Admin)
+* **(string) description:** (optional) You can describe the option in 1-2 sentences using this
+* **(string) section:** `name` parameter (slug) of the section this option belongs to
+* **(string) type:** One of the supported [Data Types]
+* **(string) name:** Slug of your Section (lowercase letters and underscores only)
+* **(string) name:** Slug of your Section (lowercase letters and underscores only)
+* **(string) name:** Slug of your Section (lowercase letters and underscores only)
+* **(string) name:** Slug of your Section (lowercase letters and underscores only)
