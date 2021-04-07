@@ -1,3 +1,10 @@
+# Basics
+
+In TPL-FW we use the following structure for creating settings:
+**1. Settings Page:** the top level of this structure. A page inside your WP-Admin that can contain several Sections and Options
+**2. Section:** a tab inside a Settings Page. A Section can contain several Options
+**3. Option:** a setting that can store one piece or an array of data
+
 ## TPL_FW()->register_settings_page( array $params );
 
 Creates a settings page in your WP-Admin. $params is an array with the following attributes:
@@ -9,3 +16,4 @@ Creates a settings page in your WP-Admin. $params is an array with the following
 * **(callable) function:** The function's name that will populate the contents of the settings page
 * **(string) menu_func:** Which one of WP's menu generator function to be used to create the page (e.g. add_menu_page, add_submenu_page, add_options_page, etc.)
 * **(string) icon_url:** Same as the add_menu_page() function's $icon_url parameter in WordPress
+* **(string) parent_slug:** menu_slug of the parent menu item if menu_func == add_submenu_page
