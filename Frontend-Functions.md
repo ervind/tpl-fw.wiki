@@ -42,3 +42,31 @@ Creates an Option inside a Section. $params is an array with the following attri
 * **(array) condition:** (optional) Conditional settings (see below)
 * **(string) prefix:** (optional) A constant string that is put before the option when using front end functions.
 * **(string) suffix:** (optional) A constant string that is put after the option when using front end functions.
+
+### Conditional settings
+
+With the `condition` parameter you can show/hide options in WP-Admin based on different settings. Condition is an array of arrays, so that you can set up multiple conditions for the same option.
+
+```php
+// Example: an option that is only displayed if foo (boolean) option is set to true
+TPL_FW()->register_option( [
+	"name"			=> 'bar',
+	"title"			=> __( 'Bar', 'chch' ),
+	"section"		=> 'some_section',
+	"type"			=> 'text',
+	"condition"		=> [
+		[
+			"type"			=> 'option',
+			"name"			=> 'foo',
+			"relation"		=> '=',
+			"value"			=> true,
+		]
+	],
+] );
+```
+
+Conditions can have the following parameters:
+* **(string) type:** The type of the relation - what the appearance of this option is related to. Possible values: "option", "post", "page", "taxonomy"
+* **(string) name:** The name of the entity this setting is related to. In case of "option" condition type it's the name of an option you registered before. In case of "post" it can be "type" (for post type-based conditions) or "id" (for post ID based conditions). In case of "page" it's always "template". In case of "taxonomy" it's always the taxonomy name, e.g. "category".
+* **(string) relation:** Can be "=", "!=", "<", ">"
+* **(string) value:** What value should we check for based on the type and name settings? E.g. if type is "option" and name is "foo", it will check against the value of a registered option with the name "foo". The value format depends on the Data Type of the related option.
