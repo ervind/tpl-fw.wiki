@@ -1,13 +1,13 @@
 # Basics
 
 In TPL-FW we use the following structure for creating settings:
-**1. Settings Page:** the top level of this structure. A page inside your WP-Admin that can contain several Sections and Options
-**2. Section:** a tab inside a Settings Page. A Section can contain several Options
-**3. Option:** a setting that can store one piece or an array of data
+1. **Settings Page:** the top level of this structure. A page inside your WP-Admin that can contain several Sections and Options
+2. **Section:** a tab inside a Settings Page or a Post metabox (when used in posts instead of global settings pages). A Section can contain several Options.
+3. **Option:** a setting that can store one piece or an array of data
 
-## TPL_FW()->register_settings_page( array $params );
+## TPL_FW()->register_settings_page( array $params )
 
-Creates a settings page in your WP-Admin. $params is an array with the following attributes:
+Creates a Settings Page in your WP-Admin. $params is an array with the following attributes:
 * **(string) name:** Slug of your menu page (lowercase letters and underscores only)
 * **(string) page_title:** The page title of the settings page
 * **(string) menu_title:** The title of the settings page displayed in the WP-Admin menu
@@ -17,3 +17,17 @@ Creates a settings page in your WP-Admin. $params is an array with the following
 * **(string) menu_func:** Which one of WP's menu generator function to be used to create the page (e.g. add_menu_page, add_submenu_page, add_options_page, etc.)
 * **(string) icon_url:** Same as the add_menu_page() function's $icon_url parameter in WordPress
 * **(string) parent_slug:** menu_slug of the parent menu item if menu_func == add_submenu_page
+* **(string) post_type:** slug used for matching with sections
+
+## TPL_FW()->register_section( array $params )
+
+Creates a Section inside a Settings Page or a Post Metabox. $params is an array with the following attributes:
+* **(string) name:** Slug of your Section (lowercase letters and underscores only)
+* **(string) tab:** Title on the section's tab
+* **(string) title:** Title (first line) of the section tab content
+* **(string) description:** (optional) A short description of what's inside the section tab
+* **(array) post_type:** A Setting Page's post type param or a WP post type. It will determine where to display the settings. You can connect a Section to more than one post types.
+
+## TPL_FW()->register_option( array $params )
+
+
