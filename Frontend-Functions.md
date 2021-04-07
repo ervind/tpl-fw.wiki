@@ -51,7 +51,7 @@ With the `condition` parameter you can show/hide options in WP-Admin based on di
 // Example: an option that is only displayed if foo (boolean) option is set to true
 TPL_FW()->register_option( [
 	"name"			=> 'bar',
-	"title"			=> __( 'Bar', 'chch' ),
+	"title"			=> __( 'Bar', 'tpl-fw' ),
 	"section"		=> 'some_section',
 	"type"			=> 'text',
 	"condition"		=> [
