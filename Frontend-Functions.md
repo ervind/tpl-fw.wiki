@@ -35,8 +35,10 @@ Creates an Option inside a Section. $params is an array with the following attri
 * **(string) title:** Human readable name of your option (how it is presented in WP-Admin)
 * **(string) description:** (optional) You can describe the option in 1-2 sentences using this
 * **(string) section:** `name` parameter (slug) of the section this option belongs to
-* **(string) type:** One of the supported [Data Types]
-* **(string) name:** Slug of your Section (lowercase letters and underscores only)
-* **(string) name:** Slug of your Section (lowercase letters and underscores only)
-* **(string) name:** Slug of your Section (lowercase letters and underscores only)
-* **(string) name:** Slug of your Section (lowercase letters and underscores only)
+* **(string) type:** One of the supported [Data Types](https://github.com/ervind/tpl-fw/wiki/Data-Types)
+* **(string) default:** (optional) Default value of the Option. Must match the acceptable values by the Data Type
+* **(boolean) repeat:** (optional) Should it be a repeater option or not (Default: false)
+* **(string) repeat_button_title:** (optional) What should be written on the Repeater button? Used only if repeat == true. (Default: "Add row")
+* **(array) condition:** (optional) Conditional settings (see below)
+* **(string) prefix:** (optional) A constant string that is put before the option when using front end functions.
+* **(string) suffix:** (optional) A constant string that is put after the option when using front end functions.
